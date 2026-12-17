@@ -31,11 +31,10 @@ jobs:
         run: |
           npm run build
           npm test
-      - name: Prepare the public gallery
+      - name: Package the verified gallery from this commit
         run: |
-          mkdir -p "$RUNNER_TEMP/site/docs"
-          cp -R index.html gallery svg png pdf webp icons.json orbit.svg orbit-icons.zip LICENSE "$RUNNER_TEMP/site/"
-          cp docs/preview.png "$RUNNER_TEMP/site/docs/"
+          mkdir -p "$RUNNER_TEMP/site"
+          git archive HEAD -- index.html gallery svg png pdf webp icons.json orbit.svg orbit-icons.zip LICENSE docs/preview.png | tar -xf - -C "$RUNNER_TEMP/site"
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
