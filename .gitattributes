@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.webp binary
+*.zip binary
+orbit.svg linguist-generated=true
+gallery/catalog.js linguist-generated=true

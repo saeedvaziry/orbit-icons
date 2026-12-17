@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse, copy and download the Orbit Icons collection. Free for personal and commercial use.">
+  <title>Orbit Icons</title>
+  <link rel="canonical" href="https://saeedvaziry.github.io/orbit-icons/">
+  <meta property="og:title" content="Orbit Icons">
+  <meta property="og:description" content="Open source icons in SVG, PNG, WebP and PDF. Free to copy, modify and use.">
+  <meta property="og:url" content="https://saeedvaziry.github.io/orbit-icons/">
+  <meta property="og:image" content="https://saeedvaziry.github.io/orbit-icons/docs/preview.png">
+  <meta property="og:image:alt" content="A selection of the Orbit Icons collection">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="gallery/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery/style.css">
+  <script defer src="gallery/catalog.js"></script>
+  <script defer src="gallery/app.js"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <img src="gallery/mark.svg" alt="" width="68" height="68">
+    <div class="brand">
+      <h1>Orbit Icons</h1>
+      <p><span id="summary"></span> <a id="license" href="LICENSE">CC0 1.0</a></p>
+    </div>
+    <div class="actions">
+      <a id="repo" href="https://github.com/saeedvaziry/orbit-icons" target="_blank" rel="noopener">GitHub<i data-icon="external"></i></a>
+      <button id="theme" class="square" aria-label="Use light theme" title="Use light theme"><i data-icon="sun"></i></button>
+      <a class="primary" aria-label="Download all icons" title="Download all icons" href="orbit-icons.zip" download><i data-icon="download"></i><span>Download all</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <i data-icon="search"></i>
+        <input type="search" id="query" aria-label="Search icons" placeholder="Search icons" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <div class="tools">
+        <label class="mobile">
+          <select id="group" aria-label="Category"></select>
+          <i data-icon="chevron-down"></i>
+        </label>
+        <label class="size">
+          <i data-icon="ruler"></i>
+          <input type="range" min="16" max="48" step="2" value="32" id="size" aria-label="Icon size">
+          <output for="size" id="readout">32 px</output>
+        </label>
+        <button id="names" class="square" aria-label="Show names" title="Hide names" aria-pressed="true"><i data-icon="type"></i></button>
+      </div>
+    </div>
+    <div class="library">
+      <nav aria-label="Categories" id="groups"></nav>
+      <section aria-label="Icons">
+        <div class="feedback" aria-live="polite" id="results"></div>
+        <div id="grid"></div>
+        <div id="empty" hidden>
+          <i data-icon="telescope"></i>
+          <h2>No matches</h2>
+          <button id="clear" class="secondary">Show all icons</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/saeedvaziry/orbit-icons/issues/new">Request an icon</a>
+    <a href="https://github.com/saeedvaziry/orbit-icons/issues">Issues</a>
+    <a href="https://github.com/saeedvaziry/orbit-icons/blob/main/CONTRIBUTING.md">Contribute</a>
+  </footer>
+  <dialog aria-labelledby="name">
+    <div class="preview">
+      <div class="sketch" id="large"></div>
+      <button class="square" id="previous" aria-label="Previous icon" title="Previous icon"><i data-icon="chevron-left"></i></button>
+      <button class="square" id="next" aria-label="Next icon" title="Next icon"><i data-icon="chevron-right"></i></button>
+      <button class="square" id="close" aria-label="Close" title="Close" autofocus><i data-icon="x"></i></button>
+    </div>
+    <div class="details">
+      <h2 id="name"></h2>
+      <div class="meta"><span id="category"></span><a id="view-source" target="_blank" rel="noopener">View on GitHub<i data-icon="external"></i></a></div>
+      <div class="actions">
+        <button id="copy" class="primary" aria-live="polite"><i data-icon="copy"></i>Copy SVG</button>
+        <a id="download" class="secondary" download><i data-icon="download"></i>SVG</a>
+      </div>
+      <textarea id="source" readonly hidden aria-label="SVG markup"></textarea>
+      <div class="downloads">
+        <div><span>PNG</span><a download data-dir="png/24">24 px</a><a download data-dir="png/48">48 px</a><a download data-dir="png/96">96 px</a></div>
+        <div><span>WebP</span><a download data-dir="webp">256 px</a></div>
+        <div><span>PDF</span><a download data-dir="pdf">Vector</a></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

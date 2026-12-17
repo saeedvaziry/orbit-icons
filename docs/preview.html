@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Icons</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:#0d2222;color:#dbfff0}
+main{width:100vw;aspect-ratio:2/1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#24534b 0%,#153431 37%,#102b29 59%,#0d2222 95%)}
+.guides{position:absolute;width:60%;left:20%;top:-12%;height:100%;mask-image:radial-gradient(ellipse 52% 56% at 50% 36%,black 2%,transparent 77%);background:radial-gradient(#a0ffdb50 .06vw,transparent .095vw) center / 1.32vw 1.32vw}
+.drawing{position:absolute;left:34%;top:11.1%;width:32%;opacity:.55;mask-image:radial-gradient(ellipse 56% 55% at 50% 40%,black 46%,transparent 78%)}
+.icons{position:absolute;inset:2.6vw 2.8vw;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(7,1fr);place-items:center}
+.icons svg{width:2.95vw;height:2.95vw;color:#b9f1dc;filter:drop-shadow(0 .15vw .3vw #04191b42)}
+header{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding-top:.7vw}
+header img{width:12.4vw;filter:drop-shadow(0 1.1vw 1.1vw #001d1ec9)}
+h1{font-size:6.7vw;font-weight:650;line-height:1;letter-spacing:-.044em;margin:1.55vw 0 .85vw -.28vw;color:#e3fff4}
+p{font-size:1.95vw;letter-spacing:-.014em;margin:0;color:#a6d8c7;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<div class="guides"></div>
+<svg class="drawing" viewBox="0 0 480 480" fill="none" stroke="#6bbaaa" stroke-width="1.1">
+  <circle cx="240" cy="206" r="127"/>
+  <path d="M36 115H444M36 297H444M149 5v402M331 5v402M85 51l310 310M85 361 395 51"/>
+</svg>
+<div class="icons"></div>
+<header><img src="../gallery/mark.svg" alt=""><h1>Orbit Icons</h1><p></p></header>
+</main>
+<script src="../gallery/catalog.js"></script>
+<script>
+const rows = [
+  'home sparkles camera folder apple umbrella send globe chat book branch alarm coffee shield map-pin',
+  'inbox music zap palette leaf bell | headphones eye cloud sun sliders keyboard',
+  'rocket calendar plug heart search | clock bot shopping-bag cloud-rain compass',
+  'aperture orbit check-circle waves droplet | mail command smile layers gift',
+  'laptop flag terminal lock | flower mountain pin gamepad',
+  'moon anchor package lightbulb star | activity pen-tool wind tree verified',
+  'film bike image key wallet map microphone settings cake wifi bookmark phone brush briefcase play-circle'
+]
+const icons = new Map(orbitIcons.map(i=>[i.name,i.svg]))
+document.querySelector('p').textContent = icons.size + ' open source icons'
+const grid = document.querySelector('.icons')
+rows.forEach((row,y) => {
+  const names = row.split(' ')
+  let x=0
+  for(const name of names) {
+    if(name==='|'){x += 16-names.length; continue}
+    grid.insertAdjacentHTML('beforeend',icons.get(name))
+    Object.assign(grid.lastElementChild.style,{gridRow:y+1,gridColumn:++x})
+  }
+})
+</script>
+</body>
+</html>
